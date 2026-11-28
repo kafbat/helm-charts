@@ -23,24 +23,25 @@
 
 ### Application configuration
 
-| Name                             | Description                                                                                                                                        | Value |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
-| `existingConfigMap`              | Name of the existing ConfigMap with kafbat-ui environment variables                                                                                | `""`  |
-| `yamlApplicationConfig`          | Kafbat-UI config in Yaml format                                                                                                                    | `{}`  |
-| `yamlApplicationConfigConfigMap` | Map with name and keyName keys, name refers to the existing ConfigMap, keyName refers to the ConfigMap key with Kafbat-UI config in Yaml format    | `{}`  |
-| `yamlApplicationConfigSecret`    | Secret with name and keyName keys, name refers to the existing ConfigMap, keyName refers to the ConfigMap key with Kafbat-UI config in Yaml format | `{}`  |
-| `existingSecret`                 | Name of the existing Secret with Kafbat-UI environment variables                                                                                   | `""`  |
-| `envs.secret`                    | Set of the sensitive environment variables to pass to Kafbat-UI                                                                                    | `{}`  |
-| `envs.config`                    | Set of the environment variables to pass to Kafbat-UI                                                                                              | `{}`  |
-| `envs.secretMappings`            | The mapping of existing secret to env variable.                                                                                                    | `{}`  |
-| `envs.configMappings`            | The mapping of configmap and keyName to get env variable.                                                                                          | `{}`  |
-| `env`                            | Envs to be added to the Kafka-UI container                                                                                                         | `[]`  |
-| `resources`                      | Set Kafka-UI container requests and limits for different resources like CPU or memory (essential for production workloads)                         | `{}`  |
-| `initContainers`                 | Add additional init containers to the Kafka-UI pods                                                                                                | `[]`  |
-| `volumeMounts`                   | Optionally specify additional volumeMounts for the kafka-UI container                                                                              | `[]`  |
-| `volumes`                        | Optionally specify additional volumes for the Kafka-UI pods                                                                                        | `[]`  |
-| `hostAliases`                    | Kafka-UI pods host aliases                                                                                                                         | `[]`  |
-| `extraContainers`                | Specify additional containers in extraContainers.                                                                                                  | `""`  |
+| Name                             | Description                                                                                                                                        | Value  |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| `existingConfigMap`              | Name of the existing ConfigMap with kafbat-ui environment variables                                                                                | `""`   |
+| `yamlApplicationConfig`          | Kafbat-UI config in Yaml format                                                                                                                    | `{}`   |
+| `yamlApplicationConfigConfigMap` | Map with name and keyName keys, name refers to the existing ConfigMap, keyName refers to the ConfigMap key with Kafbat-UI config in Yaml format    | `{}`   |
+| `yamlApplicationConfigSecret`    | Secret with name and keyName keys, name refers to the existing ConfigMap, keyName refers to the ConfigMap key with Kafbat-UI config in Yaml format | `{}`   |
+| `existingSecret`                 | Name of the existing Secret with Kafbat-UI environment variables                                                                                   | `""`   |
+| `envs.secret`                    | Set of the sensitive environment variables to pass to Kafbat-UI                                                                                    | `{}`   |
+| `envs.config`                    | Set of the environment variables to pass to Kafbat-UI                                                                                              | `{}`   |
+| `envs.secretMappings`            | The mapping of existing secret to env variable.                                                                                                    | `{}`   |
+| `envs.configMappings`            | The mapping of configmap and keyName to get env variable.                                                                                          | `{}`   |
+| `env`                            | Envs to be added to the Kafka-UI container                                                                                                         | `[]`   |
+| `resources`                      | Set Kafka-UI container requests and limits for different resources like CPU or memory (essential for production workloads)                         | `{}`   |
+| `initContainers`                 | Add additional init containers to the Kafka-UI pods                                                                                                | `[]`   |
+| `volumeMounts`                   | Optionally specify additional volumeMounts for the kafka-UI container                                                                              | `[]`   |
+| `volumes`                        | Optionally specify additional volumes for the Kafka-UI pods                                                                                        | `[]`   |
+| `dynamicConfigVolume.enabled`    | Mount an emptyDir at /etc/kafkaui, where Kafka-UI saves dynamic config. Skipped when volumeMounts already mounts /etc/kafkaui                      | `true` |
+| `hostAliases`                    | Kafka-UI pods host aliases                                                                                                                         | `[]`   |
+| `extraContainers`                | Specify additional containers in extraContainers.                                                                                                  | `""`   |
 
 ### Network Policies
 
@@ -58,6 +59,9 @@
 | `probes.readiness.initialDelaySeconds` | Initial delay seconds for readiness probe                 | `10`    |
 | `probes.readiness.periodSeconds`       | Period seconds for readiness probe                        | `30`    |
 | `probes.readiness.timeoutSeconds`      | Timeout seconds for readiness probe                       | `10`    |
+| `probes.startup.failureThreshold`      | Failure threshold for startup probe                       | `5`     |
+| `probes.startup.periodSeconds`         | Period seconds for startup probe                          | `40`    |
+| `probes.startup.timeoutSeconds`        | Timeout seconds for startup probe                         | `10`    |
 
 ### Security Context
 

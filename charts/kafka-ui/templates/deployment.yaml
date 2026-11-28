@@ -139,7 +139,7 @@ spec:
             {{- toYaml .Values.probes.startup | nindent 12 }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
-          {{- if or .Values.yamlApplicationConfig .Values.volumeMounts .Values.yamlApplicationConfigConfigMap .Values.yamlApplicationConfigSecret }}
+          {{- if or .Values.yamlApplicationConfig .Values.volumeMounts .Values.yamlApplicationConfigConfigMap .Values.yamlApplicationConfigSecret (include "kafka-ui.dynamicConfigVolume.enabled" .) }}
           volumeMounts:
             {{- with .Values.volumeMounts }} 
               {{- toYaml . | nindent 12 }}
@@ -156,11 +156,15 @@ spec:
             - name: kafka-ui-yaml-conf-secret
               mountPath: /kafka-ui/
             {{- end }}
+            {{- if include "kafka-ui.dynamicConfigVolume.enabled" . }}
+            - name: dynamic-config
+              mountPath: /etc/kafkaui
+            {{- end }}
           {{- end }}
         {{- with .Values.extraContainers }}
         {{ tpl . $ | nindent 8 }}
         {{- end }}
-      {{- if or .Values.yamlApplicationConfig .Values.volumes .Values.yamlApplicationConfigConfigMap .Values.yamlApplicationConfigSecret }}
+      {{- if or .Values.yamlApplicationConfig .Values.volumes .Values.yamlApplicationConfigConfigMap .Values.yamlApplicationConfigSecret (include "kafka-ui.dynamicConfigVolume.enabled" .) }}
       volumes:
         {{- with .Values.volumes }}
           {{- toYaml . | nindent 8 }}
@@ -179,6 +183,10 @@ spec:
         - name: kafka-ui-yaml-conf-secret
           secret:
             secretName: {{ .Values.yamlApplicationConfigSecret.name }}
+        {{- end }}
+        {{- if include "kafka-ui.dynamicConfigVolume.enabled" . }}
+        - name: dynamic-config
+          emptyDir: {}
         {{- end }}
       {{- end }}
       {{- with .Values.nodeSelector }}
