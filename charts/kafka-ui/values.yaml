@@ -100,6 +100,9 @@ initContainers: []
 volumeMounts: []
 ## @param volumes [object] Optionally specify additional volumes for the Kafka-UI pods
 volumes: []
+## @param dynamicConfigVolume.enabled Mount an emptyDir at /etc/kafkaui, where Kafka-UI saves dynamic config. Skipped when volumeMounts already mounts /etc/kafkaui
+dynamicConfigVolume:
+  enabled: true
 ## @param hostAliases [object] Kafka-UI pods host aliases
 ## https://kubernetes.io/docs/concepts/services-networking/add-entries-to-pod-etc-hosts-with-host-aliases/
 ##

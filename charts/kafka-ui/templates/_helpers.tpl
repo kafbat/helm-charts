@@ -82,3 +82,21 @@ This allows us to check if the registry of the image is specified or not.
 {{- end }}
 {{- end -}}
 
+
+{{/*
+Whether to mount the chart's emptyDir at /etc/kafkaui, the dynamic config directory.
+It is skipped when volumeMounts already mounts that path.
+*/}}
+{{- define "kafka-ui.dynamicConfigVolume.enabled" -}}
+{{- if .Values.dynamicConfigVolume.enabled -}}
+{{- $mounted := false -}}
+{{- range .Values.volumeMounts -}}
+{{- if eq (trimSuffix "/" (.mountPath | default "")) "/etc/kafkaui" -}}
+{{- $mounted = true -}}
+{{- end -}}
+{{- end -}}
+{{- if not $mounted -}}
+true
+{{- end -}}
+{{- end -}}
+{{- end -}}
